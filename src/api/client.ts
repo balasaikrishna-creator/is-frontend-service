@@ -42,6 +42,11 @@ export async function searchHotels(params: {
 	return response.data as Hotel[];
 }
 
+export async function getHotelById(hotelId: number): Promise<Hotel> {
+	const res = await api.get(`/api/hotels/${hotelId}`);
+	return res.data as Hotel;
+}
+
 export type Room = {
 	id: number;
 	name: string;
@@ -54,6 +59,7 @@ export async function listRooms(hotelId: number): Promise<Room[]> {
 	const res = await api.get(`/api/rooms/hotel/${hotelId}`);
 	return res.data as Room[];
 }
+
 
 export type LoginResponse = { access_token: string; token_type: string };
 export async function login(email: string, password: string): Promise<LoginResponse> {
@@ -132,6 +138,60 @@ export async function updateUser(userId: number, data: { email: string; first_na
 export async function deleteUser(userId: number) {
 	const res = await api.delete(`/api/users/${userId}`);
 	return res.data as UserProfile;
+}
+
+
+// Chat API types and functions
+export type ChatMessageRequest = {
+	message: string;
+	session_id?: string;
+	user_id?: number;
+};
+
+export type HotelRecommendation = {
+	id: number;
+	name: string;
+	city: string;
+	rating: number;
+	price_range: string;
+	description?: string;
+	amenities?: string[];
+};
+
+export type ChatResponse = {
+	response: string;
+	session_id: string;
+	recommendations: HotelRecommendation[];
+	conversation_context?: Record<string, any>;
+};
+
+export type ChatMessage = {
+	role: 'user' | 'assistant';
+	content: string;
+	timestamp?: string;
+};
+
+export type ChatSessionResponse = {
+	session_id: string;
+	user_id?: number;
+	messages: ChatMessage[];
+	created_at: string;
+	updated_at: string;
+};
+
+export async function sendChatMessage(request: ChatMessageRequest): Promise<ChatResponse> {
+	const res = await api.post("/api/chat/message", request);
+	return res.data as ChatResponse;
+}
+
+export async function getChatSession(sessionId: string): Promise<ChatSessionResponse> {
+	const res = await api.get(`/api/chat/session/${sessionId}`);
+	return res.data as ChatSessionResponse;
+}
+
+export async function deleteChatSession(sessionId: string): Promise<{ message: string }> {
+	const res = await api.delete(`/api/chat/session/${sessionId}`);
+	return res.data as { message: string };
 }
 
 

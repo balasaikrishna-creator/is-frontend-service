@@ -6,6 +6,7 @@ import AuthRegisterPage from './pages/AuthRegister'
 import RoomsPage from './pages/Rooms'
 import ProfilePage from './pages/Profile'
 import BookingsPage from './pages/Bookings'
+import ChatPage from './pages/Chat'
 import Header from './components/Header'
 import Protected from './components/Protected'
 
@@ -21,6 +22,7 @@ function App() {
           <Route path="/hotels/:hotelId/rooms" element={<Protected><RoomsPage /></Protected>} />
           <Route path="/profile" element={<Protected><ProfilePage /></Protected>} />
           <Route path="/bookings" element={<Protected><BookingsPage /></Protected>} />
+          <Route path="/chat" element={<Protected><ChatPage /></Protected>} />
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </main>

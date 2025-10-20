@@ -12,11 +12,13 @@ export default function Header() {
 			</div>
 			<div>
 				{user ? (
-					<div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-						<Link to="/bookings" style={{ textDecoration: "none" }}>Bookings</Link>
-						<button onClick={() => navigate('/profile')} title="Profile" style={{ cursor: 'pointer' }}>👤</button>
-						<button onClick={() => { logout(); navigate('/login'); }}>Logout</button>
-					</div>
+				<div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+					<Link to="/" style={{ textDecoration: "none" }}>Hotels</Link>
+					<Link to="/bookings" style={{ textDecoration: "none" }}>Bookings</Link>
+					<Link to="/chat" style={{ textDecoration: "none" }}>AI Assistant</Link>
+					<button onClick={() => navigate('/profile')} title="Profile" style={{ cursor: 'pointer' }}>👤</button>
+					<button onClick={() => { logout(); navigate('/login'); }}>Logout</button>
+				</div>
 				) : (
 					<div style={{ display: "flex", gap: 12 }}>
 						<Link to="/login">Login</Link>
