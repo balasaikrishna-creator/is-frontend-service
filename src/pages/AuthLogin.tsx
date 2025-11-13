@@ -38,19 +38,21 @@ export default function AuthLoginPage() {
 	}
 
 	return (
-		<div style={{ padding: 16 }}>
-			<h2>Login</h2>
-			<form onSubmit={onSubmit} style={{ display: "grid", gap: 8, maxWidth: 320 }}>
-				<input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-				<input placeholder="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
-				<button type="submit" disabled={loading}>{loading ? "Logging in..." : "Login"}</button>
-			</form>
-			<div style={{ marginTop: 8 }}>
-				Don't have an account? <Link to="/register">Register</Link>
-			</div>
-			{result && <div style={{ marginTop: 8 }}>{result}</div>}
-		</div>
-	);
+        <div className="container" style={{ display: 'grid', placeItems: 'center', minHeight: '70vh' }}>
+            <div className="card" style={{ width: 380, maxWidth: '90%' }}>
+                <div className="card-body">
+                    <h2 className="page-title" style={{ textAlign: 'center' }}>Login</h2>
+                    <form onSubmit={onSubmit} style={{ display: "grid", gap: 10 }}>
+                        <input className="input" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                        <input className="input" placeholder="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                        <button type="submit" disabled={loading}>{loading ? "Logging in..." : "Login"}</button>
+                    </form>
+                    <div style={{ marginTop: 10, textAlign: 'center' }}>
+                        Don't have an account? <Link to="/register">Register</Link>
+                    </div>
+                    {result && <div style={{ marginTop: 8, textAlign: 'center' }}>{result}</div>}
+                </div>
+            </div>
+        </div>
+    );
 }
-
-

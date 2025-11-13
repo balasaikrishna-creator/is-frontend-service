@@ -134,4 +134,21 @@ export async function deleteUser(userId: number) {
 	return res.data as UserProfile;
 }
 
+// Chat API
+export type ChatMessageRequest = {
+  user_id?: number;
+  session_id?: string;
+  message: string;
+};
 
+export type ChatResponse = {
+  response: string;
+  session_id: string;
+  recommendations: any[];
+  conversation_context?: Record<string, any>;
+};
+
+export async function chatMessage(payload: ChatMessageRequest): Promise<ChatResponse> {
+  const res = await api.post('/api/chat/message', payload);
+  return res.data as ChatResponse;
+}
